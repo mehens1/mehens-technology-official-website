@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react'
 import { Menu, X } from 'lucide-react'
-import './Navbar.css'
 
 const links = [
   { label: 'Home', href: '#home' },
@@ -42,15 +41,7 @@ export default function Navbar() {
     <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <div className="container navbar-inner">
         <a className="navbar-logo" onClick={() => handleNav('#home')}>
-          <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
-            <path d="M8 52 L20 12 L32 40 L44 12 L56 52" stroke="#29c4f8" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round"/>
-            <circle cx="52" cy="30" r="7" stroke="#ffb007" strokeWidth="3" fill="none"/>
-            <circle cx="52" cy="30" r="2.5" fill="#ffb007"/>
-          </svg>
-          <div className="logo-text">
-            <span className="logo-m">M</span><span className="logo-ehens">ehens</span>
-            <span className="logo-sub">Technology</span>
-          </div>
+          <img src="/assets/images/logos/full_logo_Colored_White.png" width={200} alt="Mehens Technologies" />
         </a>
 
         <ul className="navbar-links">
