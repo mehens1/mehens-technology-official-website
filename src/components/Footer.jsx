@@ -1,5 +1,6 @@
 import React from "react";
 import { MapPin, Phone, Mail, Globe, Heart } from "lucide-react";
+import { companyInfo } from "../constants/company";
 
 const footerLinks = {
   Services: [
@@ -19,10 +20,10 @@ const footerLinks = {
     "Blog",
   ],
   Contact: [
-    "Guzape, Abuja, Nigeria",
-    "+234 000 000 0000",
-    "info@mehenstechnology.com",
-    "www.mehenstechnology.com",
+    companyInfo.address,
+    companyInfo.phone,
+    companyInfo.email,
+    companyInfo.website,
   ],
 };
 
