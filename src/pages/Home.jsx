@@ -210,6 +210,7 @@ const projects = [
     tags: ["Flutter", "React", "Laravel"],
     color: "#29c4f8",
     emoji: "🧵",
+    link: "https://sewpro.app",
     desc: "Africa's tailoring-tech platform — a Flutter mobile app and ReactJS web platform backed by Laravel, helping tailors manage clients, measurements, orders, and payments.",
   },
   {
@@ -219,6 +220,7 @@ const projects = [
     tags: ["Flutter", "Firebase"],
     color: "#1171b4",
     emoji: "🔐",
+    link: "#",
     desc: "A real-time mobile security application built on Flutter and Firebase, delivering monitoring and security management capabilities to users across Nigeria.",
   },
   {
@@ -228,6 +230,7 @@ const projects = [
     tags: ["Flutter", "Laravel"],
     color: "#ffb007",
     emoji: "🛒",
+    link: "https://gonamarket.app",
     desc: "A full-featured marketplace mobile app connecting buyers and sellers, built on Flutter with a robust Laravel backend for product listings, orders, and payments.",
   },
   {
@@ -237,6 +240,7 @@ const projects = [
     tags: ["React", "Vite"],
     color: "#29c4f8",
     emoji: "🌍",
+    link: "https://bincike.org",
     desc: "NGO website for a research and community development organization — built with React and Vite, featuring content management and a clean, professional digital presence.",
   },
   {
@@ -246,6 +250,7 @@ const projects = [
     tags: ["Web App", "ERP", "Laravel"],
     color: "#1171b4",
     emoji: "🏗️",
+    link: "https://sdgarkida.com",
     desc: "Full website and ERP system for a real estate and construction company — property listings, client management, transaction tracking, and an internal operations dashboard.",
   },
   {
@@ -255,6 +260,7 @@ const projects = [
     tags: ["Web App", "Admin System"],
     color: "#ffb007",
     emoji: "🌾",
+    link: "https://mino.com.ng",
     desc: "Website and admin system for an Agro-Tech company connecting 300+ small holder farmers across Nigeria to structured funding, coaching, and agricultural support.",
   },
 ];
@@ -845,32 +851,46 @@ function Portfolio() {
 
         <div className="portfolio-grid">
           {filtered.map((p) => (
-            <div
+            <a
               key={p.title}
-              className="project-card"
-              style={{ "--pcolor": p.color }}
+              href={p.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="portfolio-card"
             >
-              <div className="pc-visual" style={{ background: `${p.color}12` }}>
-                <span className="pc-emoji">{p.emoji}</span>
-                <div className="pc-color-bar" style={{ background: p.color }} />
-              </div>
-              <div className="pc-body">
-                <div className="pc-cat">{p.cat}</div>
-                <h3 className="pc-title">{p.title}</h3>
-                <p className="pc-desc">{p.desc}</p>
-                <div className="pc-tags">
-                  {p.tags.map((t) => (
-                    <span key={t} className="pc-tag">
-                      {t}
-                    </span>
-                  ))}
+              <div
+                key={p.title}
+                className="project-card"
+                style={{ "--pcolor": p.color }}
+              >
+                <div
+                  className="pc-visual"
+                  style={{ background: `${p.color}12` }}
+                >
+                  <span className="pc-emoji">{p.emoji}</span>
+                  <div
+                    className="pc-color-bar"
+                    style={{ background: p.color }}
+                  />
+                </div>
+                <div className="pc-body">
+                  <div className="pc-cat">{p.cat}</div>
+                  <h3 className="pc-title">{p.title}</h3>
+                  <p className="pc-desc">{p.desc}</p>
+                  <div className="pc-tags">
+                    {p.tags.map((t) => (
+                      <span key={t} className="pc-tag">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <div className="pc-hover-overlay">
+                  <ExternalLink size={20} />
+                  <span>View Project</span>
                 </div>
               </div>
-              <div className="pc-hover-overlay">
-                <ExternalLink size={20} />
-                <span>View Project</span>
-              </div>
-            </div>
+            </a>
           ))}
         </div>
 
