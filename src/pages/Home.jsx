@@ -29,6 +29,7 @@ import {
   MapPin,
   Phone,
   Send,
+  Bot,
 } from "lucide-react";
 
 import { companyInfo } from "../constants/company";
@@ -145,6 +146,19 @@ const services = [
     ],
   },
   {
+    icon: Bot,
+    color: "#29c4f8",
+    title: "AI Integration & Training",
+    short: "Helping organizations embed AI into their daily workflows.",
+    desc: "We guide businesses and teams through the practical adoption of artificial intelligence — from understanding AI tools to implementing custom workflows, automating processes, and upskilling staff for the AI-driven economy.",
+    items: [
+      "AI Workflow Integration for Organizations",
+      "Staff AI Literacy & Upskilling Programs",
+      "Custom AI Tool Implementation & Setup",
+      "AI Strategy & Readiness Assessment",
+    ],
+  },
+  {
     icon: TrendingUp,
     color: "#1171b4",
     title: "Digital Marketing",
@@ -240,7 +254,7 @@ const projects = [
     tags: ["React", "Vite"],
     color: "#29c4f8",
     emoji: "🌍",
-    link: "https://bincike.org",
+    link: "https://bincikeint.org",
     desc: "NGO website for a research and community development organization — built with React and Vite, featuring content management and a clean, professional digital presence.",
   },
   {
@@ -360,6 +374,7 @@ const contactServices = [
   "Technology Consultancy",
   "Graphics & Creative Design",
   "Computer Networking",
+  "AI Integration & Training",
   "IT Training",
   "Digital Marketing",
   "Other",
@@ -1078,17 +1093,29 @@ function Contact() {
   });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const handleChange = (e) =>
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
+    setError("");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Something went wrong.");
       setSubmitted(true);
-    }, 1800);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -1217,6 +1244,12 @@ function Contact() {
                     required
                   />
                 </div>
+
+                {error && (
+                  <p style={{ color: "#f87171", fontSize: "14px", margin: "0 0 12px" }}>
+                    {error}
+                  </p>
+                )}
 
                 <button
                   type="submit"

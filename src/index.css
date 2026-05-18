@@ -941,7 +941,27 @@ h1, h2, h3, h4, h5 {
 @media (max-width: 600px) {
   .about { padding: 60px 0 0; }
   .values-grid { grid-template-columns: 1fr; }
-  .about-image-wrap { height: 280px; }
+
+  .about-image-wrap {
+    height: auto;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .main-card {
+    position: relative;
+    top: auto; left: auto; right: auto;
+    min-height: auto;
+    flex: 0 0 100%;
+  }
+
+  .float-card {
+    position: relative;
+    bottom: auto; left: auto; right: auto;
+    flex: 1;
+  }
 }
 
 /* ─── Services ─── */
