@@ -30,10 +30,40 @@ import {
   Phone,
   Send,
   Bot,
+  Search,
+  Pencil,
+  Rocket,
+  Wrench,
+  Plus,
+  Minus,
+  BookOpen,
+  Calendar,
+  MessageCircle,
 } from "lucide-react";
 
 import { companyInfo } from "../constants/company";
 import { formatSentenceCase } from "../utils/formatStrings";
+
+// ─── CountUp hook ────────────────────────────────────────────
+function useCountUp(target, duration = 1800, start = false) {
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    if (!start) return;
+    const num = parseInt(target.replace(/\D/g, ""), 10);
+    const suffix = target.replace(/[0-9]/g, "");
+    let startTime = null;
+    const step = (ts) => {
+      if (!startTime) startTime = ts;
+      const progress = Math.min((ts - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setCount(Math.floor(eased * num) + suffix);
+      if (progress < 1) requestAnimationFrame(step);
+      else setCount(target);
+    };
+    requestAnimationFrame(step);
+  }, [start, target, duration]);
+  return count || "0";
+}
 
 // ─── Hero data ───────────────────────────────────────────────
 const heroStats = [
@@ -380,9 +410,143 @@ const contactServices = [
   "Other",
 ];
 
+// ─── Process data ────────────────────────────────────────────
+const processSteps = [
+  {
+    icon: Search,
+    num: "01",
+    color: "#29c4f8",
+    title: "Discover",
+    desc: "We start by deeply understanding your business, goals, audience, and challenges. No assumptions — just clear, honest discovery.",
+    items: ["Requirements gathering", "Market & user research", "Feasibility scoping", "Project roadmap"],
+  },
+  {
+    icon: Pencil,
+    num: "02",
+    color: "#ffb007",
+    title: "Design",
+    desc: "We craft intuitive UI/UX wireframes and system architecture blueprints before a single line of code is written.",
+    items: ["UI/UX wireframes & prototypes", "System architecture design", "Database & API planning", "Client approval & sign-off"],
+  },
+  {
+    icon: Wrench,
+    num: "03",
+    color: "#1171b4",
+    title: "Build",
+    desc: "Our engineers develop, test, and iterate in agile sprints — keeping you in the loop with regular demos and progress updates.",
+    items: ["Agile sprint development", "Quality assurance & testing", "Regular progress demos", "Feedback integration"],
+  },
+  {
+    icon: Rocket,
+    num: "04",
+    color: "#29c4f8",
+    title: "Launch & Support",
+    desc: "We deploy your solution, monitor performance, and stay on as your long-term technology partner — even after go-live.",
+    items: ["Production deployment", "Performance monitoring", "Post-launch support", "Ongoing iterations"],
+  },
+];
+
+// ─── Tech Stack data ─────────────────────────────────────────
+const techStack = [
+  { name: "Flutter", emoji: "🦋", cat: "Mobile" },
+  { name: "React", emoji: "⚛️", cat: "Frontend" },
+  { name: "Laravel", emoji: "🔴", cat: "Backend" },
+  { name: "Node.js", emoji: "🟢", cat: "Backend" },
+  { name: "Firebase", emoji: "🔥", cat: "Cloud" },
+  { name: "MySQL", emoji: "🐬", cat: "Database" },
+  { name: "PostgreSQL", emoji: "🐘", cat: "Database" },
+  { name: "Figma", emoji: "🎨", cat: "Design" },
+  { name: "Python", emoji: "🐍", cat: "AI / Data" },
+  { name: "AWS", emoji: "☁️", cat: "Cloud" },
+  { name: "Vite", emoji: "⚡", cat: "Frontend" },
+  { name: "Tailwind CSS", emoji: "🌊", cat: "Frontend" },
+];
+
+// ─── FAQ data ────────────────────────────────────────────────
+const faqs = [
+  {
+    q: "How long does a typical project take?",
+    a: "Project timelines vary based on scope. A simple website takes 2–4 weeks, a mobile app typically 6–14 weeks, and a full enterprise ERP system can take 3–6 months. We give you a detailed timeline estimate after the discovery phase.",
+  },
+  {
+    q: "Do you work with startups and early-stage businesses?",
+    a: "Absolutely. Some of our best work has been with founders building from scratch. We're used to working with lean budgets and moving fast — and we love helping an idea grow into a real product.",
+  },
+  {
+    q: "What does your pricing look like?",
+    a: "We price based on project scope, complexity, and timeline — not arbitrary hourly rates. After a free consultation, we provide a transparent, fixed-price proposal so there are no surprises. We have solutions for businesses at every stage.",
+  },
+  {
+    q: "Do you offer post-launch support and maintenance?",
+    a: "Yes — and we consider it part of our responsibility. We offer retainer-based maintenance plans for bug fixes, updates, security patches, and feature additions. Your product doesn't stop evolving at launch.",
+  },
+  {
+    q: "Can you work with clients outside Nigeria?",
+    a: "Definitely. We serve clients across Africa and internationally. All our communication, project management, and delivery processes are fully remote-friendly. Time zone differences have never been a blocker.",
+  },
+  {
+    q: "What technologies do you specialize in?",
+    a: "Our core stack is Flutter (mobile), React (web frontend), and Laravel / Node.js (backend). We also work with Firebase, PostgreSQL, MySQL, Python for AI/data workflows, and AWS / cloud deployments. We choose the right tool for each job.",
+  },
+];
+
+// ─── Blog / Insights data ────────────────────────────────────
+const blogPosts = [
+  {
+    emoji: "🤖",
+    cat: "AI & Innovation",
+    color: "#29c4f8",
+    title: "How AI is Transforming Small Businesses in Nigeria",
+    excerpt: "From customer service chatbots to inventory automation — discover how African SMEs are using AI tools to compete at a global level without enterprise budgets.",
+    date: "May 2025",
+    readTime: "5 min read",
+  },
+  {
+    emoji: "📱",
+    cat: "Mobile Development",
+    color: "#ffb007",
+    title: "5 Signs Your Business Needs a Custom Mobile App",
+    excerpt: "Generic tools only get you so far. If your team is living in spreadsheets and WhatsApp groups, it might be time to build something tailored to how you actually work.",
+    date: "April 2025",
+    readTime: "4 min read",
+  },
+  {
+    emoji: "🌍",
+    cat: "Tech in Africa",
+    color: "#1171b4",
+    title: "Why Mobile-First Development Matters for African Markets",
+    excerpt: "With over 80% of African internet users accessing the web via mobile, designing desktop-first is no longer an option — it's a strategic mistake.",
+    date: "March 2025",
+    readTime: "6 min read",
+  },
+];
+
 // ─── Scroll helper ───────────────────────────────────────────
 const scrollTo = (id) =>
   document.querySelector(id)?.scrollIntoView({ behavior: "smooth" });
+
+// ─── Animated Stat ───────────────────────────────────────────
+function AnimatedStat({ value, label }) {
+  const [started, setStarted] = useState(false);
+  const ref = useRef(null);
+  const count = useCountUp(value, 1800, started);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) setStarted(true); },
+      { threshold: 0.5 },
+    );
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={ref} className="stat-item">
+      <span className="stat-value">{count}</span>
+      <span className="stat-label">{label}</span>
+    </div>
+  );
+}
 
 // ─── Hero ────────────────────────────────────────────────────
 function Hero() {
@@ -496,10 +660,7 @@ function Hero() {
 
           <div className="hero-stats">
             {heroStats.map((s) => (
-              <div key={s.label} className="stat-item">
-                <span className="stat-value">{s.value}</span>
-                <span className="stat-label">{s.label}</span>
-              </div>
+              <AnimatedStat key={s.label} value={s.value} label={s.label} />
             ))}
           </div>
         </div>
@@ -775,7 +936,7 @@ function WhyUs() {
       <div className="container">
         <div className="whyus-layout">
           <div className="whyus-left">
-            <div className="section-tag">Why Mehens</div>
+            <div className="section-tag">Why Mehens Technology</div>
             <h2 className="whyus-title">
               Why businesses choose us
               <br />
@@ -1246,7 +1407,13 @@ function Contact() {
                 </div>
 
                 {error && (
-                  <p style={{ color: "#f87171", fontSize: "14px", margin: "0 0 12px" }}>
+                  <p
+                    style={{
+                      color: "#f87171",
+                      fontSize: "14px",
+                      margin: "0 0 12px",
+                    }}
+                  >
                     {error}
                   </p>
                 )}
@@ -1273,6 +1440,209 @@ function Contact() {
   );
 }
 
+// ─── How We Work ─────────────────────────────────────────────
+function HowWeWork() {
+  return (
+    <section id="process" className="process">
+      <div className="container">
+        <div className="process-header">
+          <div className="section-tag">How We Work</div>
+          <h2 className="process-title">
+            From idea to launch —<br />
+            <span className="title-accent">a proven 4-step process</span>
+          </h2>
+          <p className="process-sub">
+            We follow a structured, transparent process that keeps you informed
+            at every stage and ensures your project is delivered on time and to
+            spec.
+          </p>
+        </div>
+
+        <div className="process-steps">
+          {processSteps.map((step, i) => {
+            const Icon = step.icon;
+            return (
+              <div key={step.num} className="process-step" style={{ "--pcolor": step.color }}>
+                <div className="ps-connector" />
+                <div className="ps-icon-wrap" style={{ background: `${step.color}18`, color: step.color }}>
+                  <Icon size={26} />
+                </div>
+                <div className="ps-num" style={{ color: step.color }}>{step.num}</div>
+                <h3 className="ps-title">{step.title}</h3>
+                <p className="ps-desc">{step.desc}</p>
+                <ul className="ps-items">
+                  {step.items.map((item) => (
+                    <li key={item}>
+                      <CheckCircle size={13} color={step.color} />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <div className="ps-step-badge">{i + 1}</div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="process-cta">
+          <p>Ready to start your project?</p>
+          <button onClick={() => scrollTo("#contact")}>
+            Let's kick things off <ArrowRight size={14} />
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── Tech Stack ──────────────────────────────────────────────
+function TechStack() {
+  return (
+    <section className="techstack">
+      <div className="container">
+        <div className="techstack-header">
+          <div className="section-tag">Our Tools</div>
+          <h2 className="techstack-title">Technologies we trust</h2>
+          <p className="techstack-sub">
+            We pick the right tool for every job — from mobile to cloud, design
+            to data.
+          </p>
+        </div>
+        <div className="techstack-grid">
+          {techStack.map((t) => (
+            <div key={t.name} className="tech-card">
+              <span className="tech-emoji">{t.emoji}</span>
+              <span className="tech-name">{t.name}</span>
+              <span className="tech-cat">{t.cat}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── FAQ ─────────────────────────────────────────────────────
+function FAQ() {
+  const [open, setOpen] = useState(null);
+  return (
+    <section id="faq" className="faq">
+      <div className="container">
+        <div className="faq-header">
+          <div className="section-tag">FAQ</div>
+          <h2 className="faq-title">
+            Questions we get asked<br />
+            <span className="title-accent">all the time</span>
+          </h2>
+          <p className="faq-sub">
+            Can't find your answer? Reach out — we're happy to talk.
+          </p>
+        </div>
+        <div className="faq-list">
+          {faqs.map((item, i) => (
+            <div
+              key={item.q}
+              className={`faq-item ${open === i ? "open" : ""}`}
+            >
+              <button
+                className="faq-question"
+                onClick={() => setOpen(open === i ? null : i)}
+                aria-expanded={open === i}
+              >
+                <span>{item.q}</span>
+                <span className="faq-icon">
+                  {open === i ? <Minus size={18} /> : <Plus size={18} />}
+                </span>
+              </button>
+              <div className="faq-answer">
+                <p>{item.a}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="faq-contact-nudge">
+          <MessageCircle size={20} color="#29c4f8" />
+          <span>
+            Still have questions?{" "}
+            <button onClick={() => scrollTo("#contact")}>
+              Send us a message →
+            </button>
+          </span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── Blog / Insights ─────────────────────────────────────────
+function BlogInsights() {
+  return (
+    <section className="blog">
+      <div className="container">
+        <div className="blog-header">
+          <div className="section-tag">Insights</div>
+          <h2 className="blog-title">
+            Thoughts from our team
+          </h2>
+          <p className="blog-sub">
+            Ideas, perspectives, and practical guides on technology, digital
+            transformation, and building in Africa.
+          </p>
+        </div>
+        <div className="blog-grid">
+          {blogPosts.map((post) => (
+            <div key={post.title} className="blog-card" style={{ "--bcolor": post.color }}>
+              <div className="bc-visual" style={{ background: `${post.color}12` }}>
+                <span className="bc-emoji">{post.emoji}</span>
+                <div className="bc-color-bar" style={{ background: post.color }} />
+              </div>
+              <div className="bc-body">
+                <div className="bc-cat" style={{ color: post.color }}>{post.cat}</div>
+                <h3 className="bc-title">{post.title}</h3>
+                <p className="bc-excerpt">{post.excerpt}</p>
+                <div className="bc-meta">
+                  <span className="bc-date">
+                    <Calendar size={12} /> {post.date}
+                  </span>
+                  <span className="bc-read">
+                    <BookOpen size={12} /> {post.readTime}
+                  </span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="blog-cta">
+          <p>Want insights delivered to your inbox?</p>
+          <button onClick={() => scrollTo("#contact")}>
+            Get in touch →
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── WhatsApp Button ─────────────────────────────────────────
+function WhatsAppButton() {
+  const waNumber = companyInfo.phone?.replace(/\D/g, "");
+  const waLink = `https://wa.me/${waNumber}?text=Hi%20Mehens%20Technologies%2C%20I%27d%20like%20to%20discuss%20a%20project.`;
+  return (
+    <a
+      href={waLink}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="whatsapp-fab"
+      aria-label="Chat on WhatsApp"
+    >
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+      </svg>
+      <span className="whatsapp-label">Chat with us</span>
+    </a>
+  );
+}
+
 // ─── Home page ───────────────────────────────────────────────
 export default function Home() {
   return (
@@ -1281,10 +1651,15 @@ export default function Home() {
       <About />
       <Services />
       <WhyUs />
+      <HowWeWork />
+      <TechStack />
       <Portfolio />
       <Team />
       <Testimonials />
+      <BlogInsights />
+      <FAQ />
       <Contact />
+      <WhatsAppButton />
     </main>
   );
 }
